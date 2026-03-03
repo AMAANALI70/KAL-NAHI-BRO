@@ -337,22 +337,32 @@
   }
 
   function getWeeklyTaskData() {
-    // Simulated from current done count — in a real app we'd track daily
-    const base = state.tasks.filter(t => t.column === 'done').length;
-    return Array.from({ length: 7 }, (_, i) => Math.max(0, base - 3 + Math.round(Math.random() * 3 + i * 0.3)));
+    const doneTasks = state.tasks.filter(t => t.column === 'done').length;
+    // Show actual done count only for today (last slot), rest are 0 until we track daily
+    const data = Array(7).fill(0);
+    data[6] = doneTasks;
+    return data;
   }
 
   function getWeeklyStreakData() {
     const maxStreak = state.habits.reduce((max, h) => Math.max(max, h.streak), 0);
-    return Array.from({ length: 7 }, (_, i) => Math.max(0, maxStreak - (6 - i) + Math.round(Math.random() * 2)));
+    // Show current streak value for today, rest are 0 until we track daily
+    const data = Array(7).fill(0);
+    data[6] = maxStreak;
+    return data;
   }
 
   function getWeeklyProductivityData() {
     const habitData = getWeeklyHabitData();
-    const totalH = state.habits.length || 1;
-    return habitData.map((h, i) => {
-      const habitScore = (h / totalH) * 60;
-      const taskScore = Math.min(40, (state.tasks.filter(t => t.column === 'done').length + i) * 5);
+    const totalH = state.habits.length;
+    const doneTasks = state.tasks.filter(t => t.column === 'done').length;
+    const totalTasks = state.tasks.length;
+
+    if (totalH === 0 && totalTasks === 0) return Array(7).fill(0);
+
+    return habitData.map(h => {
+      const habitScore = totalH > 0 ? (h / totalH) * 60 : 0;
+      const taskScore = totalTasks > 0 ? Math.min(40, (doneTasks / totalTasks) * 40) : 0;
       return Math.min(100, Math.round(habitScore + taskScore));
     });
   }
