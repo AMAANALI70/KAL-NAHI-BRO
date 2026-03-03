@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KALNAHIBRO — Aaj kamainga toh kal khainga.</title>
+  <meta name="description" content="KALNAHIBRO — Premium productivity dashboard. Track habits, crush tasks, analyze growth. No kal. Only aaj.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <span class="logo-text">KNB</span>
+        <span class="logo-dot"></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#habits" class="nav-item" data-page="habits" id="nav-habits">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Habits</span>
+        </a>
+        <a href="#tasks" class="nav-item" data-page="tasks" id="nav-tasks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Tasks</span>
+        </a>
+        <a href="#analytics" class="nav-item" data-page="analytics" id="nav-analytics">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a href="#settings" class="nav-item" data-page="settings" id="nav-settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-profile" id="sidebar-profile">
+        <div class="profile-avatar">A</div>
+        <div class="profile-info">
+          <span class="profile-name">Amaan</span>
+          <span class="profile-status">Grinding</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Main content -->
+  <main class="main" id="main-content">
+    <!-- Top bar -->
+    <header class="topbar" id="topbar">
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="search-bar" id="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search anything..." id="search-input">
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="notification-btn" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="topbar-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="topbar-avatar" id="topbar-avatar">A</div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <!-- DASHBOARD PAGE -->
+    <section class="page page-active" id="page-dashboard" data-page="dashboard">
+      <div class="page-content">
+        <!-- Hero -->
+        <div class="dashboard-hero">
+          <div class="hero-text">
+            <h1 class="hero-title" id="hero-greeting">Kal nahi bro.</h1>
+            <p class="hero-tagline" id="hero-subtitle">Aaj kamainga toh kal khainga.</p>
+            <p class="hero-motivational" id="motivational-line"></p>
+          </div>
+          <div class="easter-egg" id="easter-egg">MEOWW, GHOP GHOP GHOP</div>
+        </div>
+
+        <!-- Dashboard Insight -->
+        <div class="insight-banner dashboard-insight" id="dashboard-insight">
+          <div class="insight-icon">⚡</div>
+          <p class="insight-text" id="dashboard-insight-text">Analyzing performance...</p>
+        </div>
+
+        <!-- Daily Goal Progress -->
+        <div id="daily-goal-status" class="daily-goal-status"></div>
+
+        <!-- Stats Row -->
+        <div class="stats-grid">
+          <div class="stat-card" id="stat-habits">
+            <div class="stat-header">
+              <span class="stat-label">Habit Completion</span>
+              <span class="stat-trend positive" id="stat-habits-trend">+5%</span>
+            </div>
+            <div class="stat-value" id="stat-habits-value">0%</div>
+            <div class="stat-sparkline" id="sparkline-habits"></div>
+          </div>
+          <div class="stat-card" id="stat-streak">
+            <div class="stat-header">
+              <span class="stat-label">Current Streak</span>
+              <span class="stat-trend positive" id="stat-streak-trend">+2 days</span>
+            </div>
+            <div class="stat-value"><span id="stat-streak-value">0</span> 🔥</div>
+            <div class="stat-sparkline" id="sparkline-streak"></div>
+          </div>
+          <div class="stat-card" id="stat-tasks">
+            <div class="stat-header">
+              <span class="stat-label">Tasks Done Today</span>
+              <span class="stat-trend positive" id="stat-tasks-trend">+3</span>
+            </div>
+            <div class="stat-value" id="stat-tasks-value">0</div>
+            <div class="stat-sparkline" id="sparkline-tasks"></div>
+          </div>
+          <div class="stat-card" id="stat-productivity">
+            <div class="stat-header">
+              <span class="stat-label">Weekly Score</span>
+              <span class="stat-trend positive" id="stat-productivity-trend">+12%</span>
+            </div>
+            <div class="stat-value"><span id="stat-productivity-value">0</span>/100</div>
+            <div class="stat-sparkline" id="sparkline-productivity"></div>
+          </div>
+        </div>
+
+        <!-- Quick Overview -->
+        <div class="dashboard-grid">
+          <div class="card dashboard-habits-preview">
+            <div class="card-header">
+              <h3>Today's Habits</h3>
+              <a href="#habits" class="card-link" data-page="habits">View all →</a>
+            </div>
+            <div class="dashboard-habits-list" id="dashboard-habits-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="card dashboard-tasks-preview">
+            <div class="card-header">
+              <h3>Today's Tasks</h3>
+              <a href="#tasks" class="card-link" data-page="tasks">View all →</a>
+            </div>
+            <div class="dashboard-tasks-list" id="dashboard-tasks-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABITS PAGE -->
+    <section class="page" id="page-habits" data-page="habits">
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Habits</h2>
+            <p class="page-subtitle">Consistency builds empires.</p>
+          </div>
+        </div>
+
+        <!-- Habits Grid -->
+        <div class="habits-grid" id="habits-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Heatmap -->
+        <div class="card heatmap-card">
+          <div class="card-header">
+            <h3>Consistency Heatmap</h3>
+            <div class="heatmap-nav">
+              <button class="heatmap-nav-btn" id="heatmap-prev" aria-label="Previous month">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <span class="heatmap-month" id="heatmap-month-label"></span>
+              <button class="heatmap-nav-btn" id="heatmap-next" aria-label="Next month">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="heatmap-container" id="heatmap-container">
+            <div class="heatmap-days-labels">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="heatmap-grid" id="heatmap-grid"></div>
+          </div>
+          <div class="heatmap-legend">
+            <span class="heatmap-legend-label">Less</span>
+            <span class="heatmap-cell-legend" style="--level: 0;"></span>
+            <span class="heatmap-cell-legend" style="--level: 1;"></span>
+            <span class="heatmap-cell-legend" style="--level: 2;"></span>
+            <span class="heatmap-cell-legend" style="--level: 3;"></span>
+            <span class="heatmap-cell-legend" style="--level: 4;"></span>
+            <span class="heatmap-legend-label">More</span>
+          </div>
+        </div>
+
+        <!-- Add Habit FAB -->
+        <button class="fab" id="add-habit-btn" aria-label="Add habit">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="fab-label">Add Habit</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TASKS PAGE -->
+    <section class="page" id="page-tasks" data-page="tasks">
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Tasks</h2>
+            <p class="page-subtitle">Execute or get executed.</p>
+          </div>
+          <div class="page-header-actions">
+            <div class="view-toggle" id="view-toggle">
+              <button class="view-toggle-btn active" data-view="kanban" id="view-kanban-btn" aria-label="Kanban view">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="10" rx="1"/></svg>
+              </button>
+              <button class="view-toggle-btn" data-view="list" id="view-list-btn" aria-label="List view">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanban Board -->
+        <div class="kanban-board" id="kanban-board">
+          <div class="kanban-column" data-column="aaj" id="kanban-aaj">
+            <div class="kanban-column-header">
+              <h4>🎯 Aaj</h4>
+              <span class="kanban-count" id="count-aaj">0</span>
+            </div>
+            <div class="kanban-cards" id="cards-aaj"></div>
+            <button class="kanban-add-btn" data-column="aaj">+ Add Task</button>
+          </div>
+          <div class="kanban-column" data-column="progress" id="kanban-progress">
+            <div class="kanban-column-header">
+              <h4>⚡ Progress Mein</h4>
+              <span class="kanban-count" id="count-progress">0</span>
+            </div>
+            <div class="kanban-cards" id="cards-progress"></div>
+            <button class="kanban-add-btn" data-column="progress">+ Add Task</button>
+          </div>
+          <div class="kanban-column" data-column="done" id="kanban-done">
+            <div class="kanban-column-header">
+              <h4>✅ Done</h4>
+              <span class="kanban-count" id="count-done">0</span>
+            </div>
+            <div class="kanban-cards" id="cards-done"></div>
+          </div>
+        </div>
+
+        <!-- List View -->
+        <div class="list-view hidden" id="list-view">
+          <div class="list-header">
+            <span class="list-h-title">Task</span>
+            <span class="list-h-priority">Priority</span>
+            <span class="list-h-due">Due</span>
+            <span class="list-h-status">Status</span>
+          </div>
+          <div class="list-body" id="list-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS PAGE -->
+    <section class="page" id="page-analytics" data-page="analytics">
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Analytics</h2>
+            <p class="page-subtitle">Numbers don't lie. Neither does your effort.</p>
+          </div>
+        </div>
+
+        <!-- Insight Banner -->
+        <div class="insight-banner" id="insight-banner">
+          <div class="insight-icon">📊</div>
+          <p class="insight-text" id="insight-text">Analyzing your data...</p>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="analytics-grid">
+          <div class="card analytics-chart-card">
+            <div class="card-header"><h3>Weekly Output</h3></div>
+            <div class="chart-container">
+              <canvas id="weekly-chart"></canvas>
+            </div>
+          </div>
+          <div class="card analytics-chart-card">
+            <div class="card-header"><h3>Productivity Trend</h3></div>
+            <div class="chart-container">
+              <canvas id="trend-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Heatmap -->
+        <div class="card analytics-heatmap-card">
+          <div class="card-header"><h3>Habit Consistency</h3></div>
+          <div class="analytics-heatmap" id="analytics-heatmap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS PAGE -->
+    <section class="page" id="page-settings" data-page="settings">
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Settings</h2>
+            <p class="page-subtitle">Fine-tune your weapon.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="card settings-card">
+            <h3>Appearance</h3>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">Dark Mode</span>
+                <span class="setting-desc">Switch between light and dark themes</span>
+              </div>
+              <label class="toggle-switch" for="settings-dark-mode">
+                <input type="checkbox" id="settings-dark-mode">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">Sound Feedback</span>
+                <span class="setting-desc">Subtle audio cues for completions and actions</span>
+              </div>
+              <label class="toggle-switch" for="settings-sound">
+                <input type="checkbox" id="settings-sound">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="card settings-card">
+            <h3>Data</h3>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">Export Data</span>
+                <span class="setting-desc">Download all your habits and tasks as JSON</span>
+              </div>
+              <button class="settings-btn" id="export-data-btn">Export</button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">Reset All Data</span>
+                <span class="setting-desc">Clear everything and start fresh</span>
+              </div>
+              <button class="settings-btn danger" id="reset-data-btn">Reset</button>
+            </div>
+          </div>
+          <div class="card settings-card about-card">
+            <h3>About</h3>
+            <p class="about-text">
+              <strong>KALNAHIBRO</strong> v1.0<br>
+              "Aaj kamainga toh kal khainga."<br><br>
+              Built for the ones who don't wait for Monday.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Add Habit</h3>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <div class="confetti-container" id="confetti-container"></div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
