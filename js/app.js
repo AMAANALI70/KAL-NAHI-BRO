@@ -12,22 +12,9 @@
   const SETTINGS_KEY = 'knb_settings';
 
   // ───── Default Data ─────
-  const defaultHabits = [
-    { id: 'h1', name: 'Wake up at 5 AM', color: '#6366F1', streak: 14, target: 30, completedToday: false, history: {} },
-    { id: 'h2', name: 'Workout', color: '#10B981', streak: 7, target: 30, completedToday: false, history: {} },
-    { id: 'h3', name: 'Read 30 min', color: '#F59E0B', streak: 21, target: 30, completedToday: false, history: {} },
-    { id: 'h4', name: 'No social media', color: '#EF4444', streak: 5, target: 30, completedToday: false, history: {} },
-    { id: 'h5', name: 'Deep work 4hrs', color: '#8B5CF6', streak: 10, target: 30, completedToday: false, history: {} },
-  ];
-
-  const defaultTasks = [
-    { id: 't1', title: 'Ship landing page v2', priority: 'high', due: 'Today', column: 'aaj' },
-    { id: 't2', title: 'Review API documentation', priority: 'medium', due: 'Today', column: 'aaj' },
-    { id: 't3', title: 'Fix auth bug in staging', priority: 'high', due: 'Tomorrow', column: 'progress' },
-    { id: 't4', title: 'Design system audit', priority: 'low', due: 'This week', column: 'progress' },
-    { id: 't5', title: 'Database migration script', priority: 'medium', due: 'Done', column: 'done' },
-    { id: 't6', title: 'User onboarding flow', priority: 'high', due: 'Done', column: 'done' },
-  ];
+  // No default data — start completely clean
+  const defaultHabits = [];
+  const defaultTasks = [];
 
   // ───── State ─────
   let state = loadState();
@@ -48,8 +35,8 @@
       }
     } catch (e) { /* ignore */ }
     return {
-      habits: generateHabitHistories(defaultHabits),
-      tasks: [...defaultTasks],
+      habits: [],
+      tasks: [],
       lastDate: dateKey(new Date()),
     };
   }
@@ -501,8 +488,8 @@
           </div>
           <button class="habit-toggle ${habit.completedToday ? 'checked' : ''}" data-habit-id="${habit.id}" aria-label="Toggle habit">
             ${habit.completedToday
-              ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
-              : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>'}
+          ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+          : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>'}
           </button>
         </div>
         <div class="habit-progress-bar">
